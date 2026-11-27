@@ -6,7 +6,7 @@
 React + Redux football-shirt store, connected to a Node.js, Express and MongoDB REST API.
 
 **Backend repository and full documentation** (database models, API endpoints, JWT,
-MongoDB and environment variables): https://github.com/AmalCS0-A/dix-backend
+MongoDB and environment variables): https://github.com/AmalCS0-A/dix-backend/tree/tp4
 
 ## Features
 
