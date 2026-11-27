@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 
 // One football shirt, drawn in SVG (viewBox 0 0 400 420).
 // If a product has an `image`, the real photo is shown instead.
@@ -49,10 +49,20 @@ function Pattern({ type, color }) {
 
 export default function Jersey({ product }) {
   const uid = useId().replace(/:/g, '');
+  const [brokenImage, setBrokenImage] = useState(null);
   const label = `${product.name} ${product.kit} jersey`;
 
-  if (product.image) {
-    return <img className="jersey-svg jersey-img" src={product.image} alt={label} loading="lazy" />;
+  // if the photo cannot be loaded, fall back to the drawn shirt
+  if (product.image && product.image !== brokenImage) {
+    return (
+      <img
+        className="jersey-svg jersey-img"
+        src={product.image}
+        alt={label}
+        loading="lazy"
+        onError={() => setBrokenImage(product.image)}
+      />
+    );
   }
 
   const { primary, secondary, accent, sleeve } = product.colors;

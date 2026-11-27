@@ -1,3 +1,7 @@
+import { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import { fetchProducts } from './store/thunks';
+import AuthModal from './components/AuthModal';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Ticker from './components/Ticker';
@@ -7,6 +11,13 @@ import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 
 export default function App() {
+  const dispatch = useDispatch();
+
+  // load the products from the API once, when the app starts
+  useEffect(() => {
+    dispatch(fetchProducts());
+  }, [dispatch]);
+
   return (
     <>
       <Header />
@@ -18,6 +29,7 @@ export default function App() {
       </main>
       <Footer />
       <CartDrawer />
+      <AuthModal />
     </>
   );
 }

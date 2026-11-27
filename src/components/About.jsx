@@ -17,7 +17,7 @@ export default function About() {
             Prices are in Algerian dinars, and delivery is free from 20 000 DA.
           </p>
           <p className="fine">
-            School project (React + Redux lab). Team names are used for
+            School project (React + Express + MongoDB). Team names are used for
             illustration only. DIX Kits is not affiliated with any club,
             federation or kit maker, and no official crest or sponsor logo is
             reproduced. Shirts are drawn in each team's signature colours.

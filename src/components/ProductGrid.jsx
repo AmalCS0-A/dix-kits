@@ -1,7 +1,15 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setCategory, setLeague, setQuery } from '../store/actions';
-import { selectFilters, selectVisibleProducts } from '../store/selectors';
+import {
+  selectFilters,
+  selectVisibleProducts,
+  selectProductsStatus,
+  selectProductsError,
+  selectIsLoggedIn,
+} from '../store/selectors';
+import { fetchProducts } from '../store/thunks';
+import ProductForm from './ProductForm';
 import Filters from './Filters';
 import ProductCard from './ProductCard';
 
@@ -11,6 +19,11 @@ export default function ProductGrid() {
   const dispatch = useDispatch();
   const visible = useSelector(selectVisibleProducts);
   const filters = useSelector(selectFilters);
+  const status = useSelector(selectProductsStatus);
+  const loadError = useSelector(selectProductsError);
+  const loggedIn = useSelector(selectIsLoggedIn);
+  const [editing, setEditing] = useState(null); // null: form closed, {}: new, product: edit
+  const [message, setMessage] = useState('');
   const [shown, setShown] = useState(PAGE); // local state: how many cards are displayed
 
   // Back to the first page whenever the filters change.
@@ -34,9 +47,28 @@ export default function ProductGrid() {
         </h2>
       </div>
 
+      {loggedIn && (
+        <div className="admin-bar">
+          <button className="close" onClick={() => { setMessage(''); setEditing({}); }}>
+            Add product
+          </button>
+          {message && <p role="status">{message}</p>}
+        </div>
+      )}
+
       <Filters count={visible.length} />
 
-      {visible.length === 0 ? (
+      {status === 'idle' || status === 'loading' ? (
+        <div className="empty" role="status">
+          <span className="spinner" aria-hidden="true" />
+          <p>Loading the kits...</p>
+        </div>
+      ) : status === 'error' ? (
+        <div className="empty" role="alert">
+          <p>{loadError}</p>
+          <button className="btn btn-line" onClick={() => dispatch(fetchProducts())}>Try again</button>
+        </div>
+      ) : visible.length === 0 ? (
         <div className="empty">
           <p className="empty-big">0–0</p>
           <p>No kit matches that. Try another team or league.</p>
@@ -46,7 +78,7 @@ export default function ProductGrid() {
         <>
           <div className="grid">
             {list.map((p, i) => (
-              <ProductCard key={p.id} product={p} index={i} />
+              <ProductCard key={p.id} product={p} index={i} onEdit={setEditing} />
             ))}
           </div>
           {left > 0 && (
@@ -57,6 +89,14 @@ export default function ProductGrid() {
             </div>
           )}
         </>
+      )}
+
+      {editing && loggedIn && (
+        <ProductForm
+          product={editing}
+          onClose={() => setEditing(null)}
+          onSaved={(text) => { setEditing(null); setMessage(text); }}
+        />
       )}
     </section>
   );

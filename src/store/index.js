@@ -1,15 +1,16 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { rootReducer } from './reducers';
 
-const STORAGE_KEY = 'dix-maillots-v2';
+const STORAGE_KEY = 'dix-maillots-v3';
 
-// Restore the cart and favorites saved by a previous visit.
+// Restore the cart, favorites and login saved by a previous visit.
 function loadSaved() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return undefined;
-    const { cart, favorites } = JSON.parse(raw);
+    const { cart, favorites, auth } = JSON.parse(raw);
     return {
+      auth: auth?.token ? auth : { token: null, user: null },
       cart: Array.isArray(cart) ? cart : [],
       favorites: Array.isArray(favorites) ? favorites : [],
     };
@@ -26,8 +27,8 @@ export const store = configureStore({
 // Persist on every change.
 store.subscribe(() => {
   try {
-    const { cart, favorites } = store.getState();
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ cart, favorites }));
+    const { cart, favorites, auth } = store.getState();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ cart, favorites, auth }));
   } catch {
     /* storage may be unavailable, the app still works */
   }

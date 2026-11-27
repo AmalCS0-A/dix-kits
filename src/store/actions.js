@@ -23,3 +23,7 @@ export const setLeague = (league) => ({ type: T.SET_LEAGUE, payload: league });
 export const setSort = (sort) => ({ type: T.SET_SORT, payload: sort });
 
 export const setCartOpen = (open) => ({ type: T.SET_CART_OPEN, payload: open });
+
+export const logout = () => ({ type: T.LOGOUT });
+export const openAuth = (notice = '') => ({ type: T.SET_AUTH_MODAL, payload: { open: true, notice } });
+export const closeAuth = () => ({ type: T.SET_AUTH_MODAL, payload: { open: false, notice: '' } });

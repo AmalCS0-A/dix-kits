@@ -18,3 +18,16 @@ export const SET_SORT = 'filters/setSort';
 
 // Interface
 export const SET_CART_OPEN = 'ui/setCartOpen';
+
+// Products (data from the API)
+export const PRODUCTS_REQUEST = 'products/request';
+export const PRODUCTS_SUCCESS = 'products/success';
+export const PRODUCTS_FAILURE = 'products/failure';
+export const PRODUCT_CREATED = 'products/created';
+export const PRODUCT_UPDATED = 'products/updated';
+export const PRODUCT_DELETED = 'products/deleted';
+
+// Authentication
+export const LOGIN_SUCCESS = 'auth/loginSuccess';
+export const LOGOUT = 'auth/logout';
+export const SET_AUTH_MODAL = 'ui/setAuthModal';

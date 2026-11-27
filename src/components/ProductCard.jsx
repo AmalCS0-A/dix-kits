@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { addToCart, toggleFavorite, setCartOpen } from '../store/actions';
-import { selectFavorites } from '../store/selectors';
-import { SIZES, formatPrice, discountOf } from '../data/products';
+import { selectFavorites, selectIsLoggedIn } from '../store/selectors';
+import { SIZES, formatPrice, discountOf } from '../data/catalog';
 import Jersey from './Jersey';
+import AdminActions from './AdminActions';
 
-export default function ProductCard({ product, index }) {
+export default function ProductCard({ product, index, onEdit }) {
   const dispatch = useDispatch();
   const favorites = useSelector(selectFavorites);
+  const loggedIn = useSelector(selectIsLoggedIn);
+  const soldOut = product.stock === 0;
   const isFav = favorites.includes(product.id);
 
   const [size, setSize] = useState('M'); // local state per card
@@ -66,7 +69,7 @@ export default function ProductCard({ product, index }) {
 
         <div className="card-price">
           <b>{formatPrice(product.price)}</b>
-          {product.oldPrice && <s>{formatPrice(product.oldPrice)}</s>}
+          {off > 0 && <s>{formatPrice(product.oldPrice)}</s>}
         </div>
 
         <div className="sizes" role="radiogroup" aria-label="Size">
@@ -83,9 +86,11 @@ export default function ProductCard({ product, index }) {
           ))}
         </div>
 
-        <button className={`btn btn-solid ${justAdded ? 'done' : ''}`} onClick={handleAdd}>
-          {justAdded ? 'Added' : `Add to cart · ${size}`}
+        <button className={`btn btn-solid ${justAdded ? 'done' : ''}`} onClick={handleAdd} disabled={soldOut}>
+          {soldOut ? 'Out of stock' : justAdded ? 'Added' : `Add to cart · ${size}`}
         </button>
+
+        {loggedIn && <AdminActions product={product} onEdit={onEdit} />}
       </div>
     </article>
   );

@@ -1,12 +1,13 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { setCartOpen, setQuery, setCategory } from '../store/actions';
-import { selectCartCount, selectFavorites, selectFilters } from '../store/selectors';
+import { setCartOpen, setQuery, setCategory, openAuth, logout } from '../store/actions';
+import { selectCartCount, selectFavorites, selectFilters, selectUser } from '../store/selectors';
 
 export default function Header() {
   const dispatch = useDispatch();
   const count = useSelector(selectCartCount);
   const favorites = useSelector(selectFavorites);
   const { query } = useSelector(selectFilters);
+  const user = useSelector(selectUser);
 
   const goToFavorites = () => {
     dispatch(setCategory('Favorites'));
@@ -42,7 +43,14 @@ export default function Header() {
         />
       </label>
 
-      <button className="head-btn" onClick={goToFavorites}>
+      {user ? (
+        <button className="head-btn" onClick={() => dispatch(logout())} title={`Logged in as ${user.email}`}>
+          Log out
+        </button>
+      ) : (
+        <button className="head-btn" onClick={() => dispatch(openAuth())}>Log in</button>
+      )}
+      <button className="head-btn head-saved" onClick={goToFavorites}>
         Saved <b>{String(favorites.length).padStart(2, '0')}</b>
       </button>
       <button className="head-btn head-cart" onClick={() => dispatch(setCartOpen(true))}>

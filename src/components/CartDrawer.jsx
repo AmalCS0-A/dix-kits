@@ -8,7 +8,7 @@ import {
   selectCartCount,
   selectCartSavings,
 } from '../store/selectors';
-import { formatPrice, FREE_DELIVERY_FROM } from '../data/products';
+import { formatPrice, FREE_DELIVERY_FROM } from '../data/catalog';
 import CartItem from './CartItem';
 
 export default function CartDrawer() {

@@ -1,11 +1,19 @@
 import { useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { addToCart, setCartOpen } from '../store/actions';
-import { products, formatPrice, LEAGUES } from '../data/products';
+import { formatPrice, LEAGUES } from '../data/catalog';
+import { selectProducts } from '../store/selectors';
 import Jersey from './Jersey';
 
-// Kits shown on the hero stage (ids from data/products.js)
-const FEATURED = [1, 12, 46, 7, 33, 45].map((id) => products.find((p) => p.id === id));
+// Kits shown on the hero stage, found by their image path
+const FEATURED_IMAGES = [
+  '/kits/algeria-home.png',
+  '/kits/fc-barcelona-home.png',
+  '/kits/brazil-home.png',
+  '/kits/arsenal-home.png',
+  '/kits/morocco-home.png',
+  '/kits/argentina-home.png',
+];
 
 // Pitch markings, drawn once in SVG (viewBox 600 x 600, pitch seen from above)
 function PitchLines() {
@@ -30,7 +38,11 @@ function PitchLines() {
 export default function Hero() {
   const dispatch = useDispatch();
   const [index, setIndex] = useState(0); // local state: which kit is on the pitch
-  const p = FEATURED[index];
+  const products = useSelector(selectProducts);
+  const picked = FEATURED_IMAGES.map((img) => products.find((x) => x.imageUrl === img)).filter(Boolean);
+  const FEATURED = picked.length ? picked : products.slice(0, 6);
+  const p = FEATURED[index] || FEATURED[0];
+  if (!p) return null; // empty database
 
   const names = new Set(products.map((x) => x.name)).size;
 
@@ -64,7 +76,7 @@ export default function Hero() {
           </div>
           <div className="now-buy">
             <p className="now-price">{formatPrice(p.price)}</p>
-            <button className="btn btn-solid" onClick={add}>
+            <button className="btn btn-solid" onClick={add} disabled={p.stock === 0}>
               Add size M
             </button>
           </div>

@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { setCategory, setLeague, setSort } from '../store/actions';
 import { selectFilters } from '../store/selectors';
-import { CATEGORIES, LEAGUES } from '../data/products';
+import { CATEGORIES, LEAGUES } from '../data/catalog';
 
 export default function Filters({ count }) {
   const dispatch = useDispatch();

@@ -1,9 +1,10 @@
-import { products } from '../data/products';
+import { useSelector } from 'react-redux';
+import { selectProducts } from '../store/selectors';
 
 // Scrolling strip of every club and nation in the store.
-const NAMES = [...new Set(products.map((p) => p.name))];
-
 export default function Ticker() {
+  const products = useSelector(selectProducts);
+  const NAMES = [...new Set(products.map((p) => p.name))];
   // The list is rendered twice so the CSS loop is seamless.
   const row = (suffix) =>
     NAMES.map((n) => (

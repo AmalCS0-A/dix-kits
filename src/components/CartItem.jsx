@@ -1,6 +1,6 @@
 import { useDispatch } from 'react-redux';
 import { incrementItem, decrementItem, removeFromCart } from '../store/actions';
-import { formatPrice } from '../data/products';
+import { formatPrice } from '../data/catalog';
 import Jersey from './Jersey';
 
 export default function CartItem({ line }) {
